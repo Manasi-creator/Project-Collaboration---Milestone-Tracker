@@ -74,9 +74,3 @@ Supported providers: Gmail, Outlook, etc. For Gmail, you may need to enable "App
 ## Folder Structure
 - `backend/` - Node.js Express API
 - `frontend/` - React + Vite frontend
-
-## Contributing
-Pull requests and suggestions are welcome!
-
-## License
-Specify your license here.
