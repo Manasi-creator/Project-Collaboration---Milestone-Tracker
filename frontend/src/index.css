@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Vibrant Purple Theme - Inspired by Modern Auth UI */
+    --background: 250 60% 96%;
+    --foreground: 260 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 260 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 20% 15%;
+
+    --primary: 262 70% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 250 50% 70%;
+    --secondary-foreground: 260 20% 15%;
+
+    --muted: 250 40% 95%;
+    --muted-foreground: 260 15% 45%;
+
+    --accent: 45 95% 65%;
+    --accent-foreground: 260 20% 15%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 30% 88%;
+    --input: 250 30% 88%;
+    --ring: 262 70% 60%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 260 65% 55%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 262 70% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 260 60% 65%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 260 40% 50%;
+    --sidebar-ring: 262 70% 60%;
+
+    /* Custom gradient and shadow variables */
+    --gradient-primary: linear-gradient(135deg, hsl(261, 29%, 81%), hsl(250 60% 70%));
+    --gradient-secondary: linear-gradient(135deg, hsl(250 50% 70%), hsl(240 50% 80%));
+    --gradient-illustration: linear-gradient(180deg, hsl(250 60% 70%), hsl(262 70% 65%));
+    --shadow-glow: 0 0 40px hsl(262 70% 60% / 0.25);
+    --shadow-card: 0 4px 20px hsl(262 70% 60% / 0.15);
+    --shadow-button: 0 8px 24px hsl(262 70% 60% / 0.35);
+  }
+
+  .dark,
+  [data-theme="dark"] {
+    /* Dark Mode - Black and White with Purple Neon Borders */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 262 100% 70%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 262 100% 70%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 262 100% 70%;
+    --input: 262 100% 70%;
+    --ring: 262 100% 70%;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 262 100% 70%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 262 100% 70%;
+    --sidebar-ring: 262 100% 70%;
+
+    /* Dark mode glow effects */
+    --shadow-glow: 0 0 30px hsl(262 100% 70% / 0.5);
+    --shadow-card: 0 0 20px hsl(262 100% 70% / 0.3), 0 0 40px hwb(262 67% 11% / 0.888);
+    --shadow-button: 0 0 25px hsl(262 100% 70% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    /* FIX: Used standard CSS to apply the color variable for borders */
+    border-color: hsl(var(--border)); 
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    position: relative;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 30%, hsl(262 70% 85% / 0.4) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, hsl(250 60% 80% / 0.4) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, hsl(240 50% 90% / 0.3) 0%, transparent 60%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .dark body::before,
+  [data-theme="dark"] body::before {
+    background: none;
+  }
+}
+
+/* Dark Mode Neon Border Effects */
+.dark .card,
+[data-theme="dark"] .card {
+  border: 1px solid hsl(262 100% 70%);
+  box-shadow: 0 0 20px hsl(262 100% 70% / 0.3), 0 0 40px hsl(262 100% 70% / 0.1);
+}
+
+.dark aside,
+[data-theme="dark"] aside {
+  border-right: 2px solid hsl(262 100% 70%);
+  box-shadow: 0 0 30px hsl(262 100% 70% / 0.3);
+}
+
+.dark input,
+.dark textarea,
+.dark select,
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  border-color: hsl(262 100% 70%);
+  background-color: lab(42.76% 19.16 -18.7);
+  color: hsl(0 0% 100%);
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus,
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  border-color: hsl(262 100% 70%);
+  box-shadow: 0 0 15px hsl(262 100% 70% / 0.5);
+}
+
+.dark button,
+[data-theme="dark"] button {
+  border-color: hsl(262 100% 70%);
+}
+
+.dark button:hover,
+[data-theme="dark"] button:hover {
+  box-shadow: 0 0 20px hsl(262 100% 70% / 0.4);
+}

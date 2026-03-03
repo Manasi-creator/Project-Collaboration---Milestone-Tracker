@@ -1,0 +1,95 @@
+/* Form Styles */
+.form-group {
+  margin-bottom: 8px !important;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 2px;
+  color: #4a5568;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 2px 4px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 0.875rem;
+}
+
+.form-textarea {
+  min-height: 10px;
+  resize: vertical;
+}
+
+/* Placeholder styles */
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #a0aec0;
+  font-size: 0.875rem;
+}
+
+/* Focus styles */
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #805ad5;
+  box-shadow: 0 0 0 1px #805ad5;
+}
+
+/* Modal form specific */
+.modal-content .form-group {
+  margin-bottom: 2px !important;
+}
+
+.modal-content .form-label {
+  margin-bottom: 1px;
+}
+
+.modal-content .form-input,
+.modal-content .form-select {
+  height: 10px;
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.form-group {
+  margin-bottom: 2px !important;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 1px;   /* reduce label-input gap */
+  color: #4a5568;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 2px 4px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 0.875rem;
+  margin-bottom: 2px;   /* reduce input-label gap */
+}
+
+.form-textarea {
+  min-height: 10px;
+  resize: vertical;
+}
